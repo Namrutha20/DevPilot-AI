@@ -1,0 +1,26 @@
+
+services:
+  ai-service:
+    build: ./ai-service
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    environment:
+      AI_SERVICE_URL: http://ai-service:8000
+    depends_on:
+      - ai-service
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
